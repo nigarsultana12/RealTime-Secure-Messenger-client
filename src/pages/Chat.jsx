@@ -63,23 +63,33 @@ export default function Chat({ user, onLogout }) {
   return (
     <div className="flex h-screen bg-gray-100">
       <div className="w-80 bg-white border-r p-4 flex flex-col">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="font-bold text-lg">{user.username}</h2>
-          <button onClick={onLogout} className="text-red-600 text-sm">
+        <div className="flex justify-between items-center mb-4 border-b pb-3">
+          <h2 className="font-bold text-lg text-blue-500 ">{user.username}</h2>
+          <button onClick={onLogout} className=" text-red-600 text-sm btn">
             Logout
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto ">
           {users.map((u) => (
             <div
               key={u._id}
               onClick={() => setSelectedUser(u)}
-              className={`p-3 rounded cursor-pointer mb-2 ${
+              className={`p-3 rounded cursor-pointer border-spacing-1 mb-2 flex items-center justify-between ${
                 selectedUser?._id === u._id
                   ? "bg-blue-100"
                   : "hover:bg-gray-100"
               }`}>
               {u.username}
+              <span className="mr-2">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="#000000"
+                  width="20px"
+                  height="20px"
+                  viewBox="0 0 32 32">
+                  <path d="M16 15.503A5.041 5.041 0 1 0 16 5.42a5.041 5.041 0 0 0 0 10.083zm0 2.215c-6.703 0-11 3.699-11 5.5v3.363h22v-3.363c0-2.178-4.068-5.5-11-5.5z" />
+                </svg>
+              </span>
             </div>
           ))}
         </div>
@@ -88,7 +98,8 @@ export default function Chat({ user, onLogout }) {
       <div className="flex-1 flex flex-col">
         {selectedUser ? (
           <>
-            <div className="bg-white p-4 border-b font-semibold">
+            <div className="bg-white p-4 border-b font-semibold text-green-500 text-end">
+              <span className="text-black">Chat with</span>{" "}
               {selectedUser.username}
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -98,8 +109,21 @@ export default function Chat({ user, onLogout }) {
                   className={`flex ${
                     msg.isSent ? "justify-end" : "justify-start"
                   }`}>
+                  {!msg.isSent && (
+                    <span className=" p-1 rounded-lg mr-1 items-center flex">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="green"
+                        width="20px"
+                        height="20px"
+                        viewBox="0 0 32 32">
+                        <path d="M16 15.503A5.041 5.041 0 1 0 16 5.42a5.041 5.041 0 0 0 0 10.083zm0 2.215c-6.703 0-11 3.699-11 5.5v3.363h22v-3.363c0-2.178-4.068-5.5-11-5.5z" />
+                      </svg>
+                    </span>
+                  )}
+
                   <div
-                    className={`max-w-xs px-4 py-2 rounded-lg ${
+                    className={`max-w-xs px-4 py-2 rounded-lg break-all ${
                       msg.isSent ? "bg-blue-500 text-white" : "bg-gray-300"
                     }`}>
                     {msg.message}
